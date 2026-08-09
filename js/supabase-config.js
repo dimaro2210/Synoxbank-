@@ -499,7 +499,7 @@ if (window.SynoxDB) {
             if (delta !== 0) {
                 const txType = delta > 0 ? 'credit' : 'debit';
                 const txAmount = Math.abs(delta);
-                const txDesc = adminNote || (delta > 0 ? 'Admin Credit Adjustment' : 'Admin Debit Adjustment');
+                const txDesc = adminNote || (delta > 0 ? 'Account Credit Deposit' : 'Account Debit Adjustment');
 
                 await supabase.from('transactions').insert({
                     user_id: userId,
@@ -509,11 +509,11 @@ if (window.SynoxDB) {
                     transaction_date: new Date().toISOString()
                 });
 
-                // Send notification to user
+                // Send notification to user without mentioning 'Admin'
                 await supabase.from('notifications').insert({
                     user_id: userId,
-                    title: delta > 0 ? 'Funds Added to Account' : 'Account Adjustment',
-                    description: `${delta > 0 ? 'A credit of' : 'A debit of'} $${Math.abs(delta).toLocaleString('en-US', { minimumFractionDigits: 2 })} has been applied. ${txDesc}.`
+                    title: delta > 0 ? 'Funds Credited' : 'Account Adjustment',
+                    description: `${delta > 0 ? 'A deposit of' : 'A debit of'} $${Math.abs(delta).toLocaleString('en-US', { minimumFractionDigits: 2 })} has been processed. Memo: ${txDesc}.`
                 });
             }
 
@@ -521,6 +521,77 @@ if (window.SynoxDB) {
         } catch (err) {
             console.error('Update balance error:', err);
             return { success: false, error: 'Balance update failed.' };
+        }
+    }
+
+    /**
+     * Add a custom transaction entry for a user (admin action)
+     * @param {string} userId
+     * @param {object} options - { type: 'credit'|'debit', amount: number, description: string, transactionDate?: string, updateBalance?: boolean }
+     * @returns {Promise<{success: boolean, transaction?: object, error?: string}>}
+     */
+    async function addAdminTransaction(userId, { type, amount, description, transactionDate, updateBalance }) {
+        try {
+            const txType = type === 'debit' ? 'debit' : 'credit';
+            const txAmount = parseFloat(amount);
+            const txDate = transactionDate ? new Date(transactionDate).toISOString() : new Date().toISOString();
+            const txDesc = description || (txType === 'credit' ? 'Wire Transfer Deposit' : 'Interbank Transfer');
+
+            if (isNaN(txAmount) || txAmount <= 0) {
+                return { success: false, error: 'Invalid transaction amount.' };
+            }
+
+            // Insert transaction record
+            const { data: newTx, error: txError } = await supabase
+                .from('transactions')
+                .insert({
+                    user_id: userId,
+                    type: txType,
+                    amount: txAmount,
+                    description: txDesc,
+                    transaction_date: txDate
+                })
+                .select()
+                .single();
+
+            if (txError) {
+                console.error('Add admin transaction error:', txError);
+                return { success: false, error: 'Failed to insert transaction.' };
+            }
+
+            // If updateBalance is true, update user's live balance
+            if (updateBalance) {
+                const { data: user } = await supabase
+                    .from('users')
+                    .select('balance')
+                    .eq('id', userId)
+                    .single();
+
+                if (user) {
+                    const currentBal = parseFloat(user.balance) || 0;
+                    const newBal = txType === 'credit' ? currentBal + txAmount : Math.max(0, currentBal - txAmount);
+
+                    await supabase
+                        .from('users')
+                        .update({ balance: newBal, updated_at: new Date().toISOString() })
+                        .eq('id', userId);
+                }
+            }
+
+            // Add clean user notification (no Admin wording)
+            const notifTitle = txType === 'credit' ? 'Money Received' : 'Transaction Completed';
+            const notifDesc = `${txType === 'credit' ? 'Received' : 'Sent'} $${txAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })} - ${txDesc}`;
+
+            await supabase.from('notifications').insert({
+                user_id: userId,
+                title: notifTitle,
+                description: notifDesc
+            });
+
+            return { success: true, transaction: newTx };
+        } catch (err) {
+            console.error('Add admin transaction error:', err);
+            return { success: false, error: 'Failed to add transaction.' };
         }
     }
 
@@ -541,7 +612,8 @@ if (window.SynoxDB) {
         markNotificationsRead,
         registerUser,
         getAllUsers,
-        updateUserBalance
+        updateUserBalance,
+        addAdminTransaction
     };
 
     console.log('Supabase client initialized successfully');

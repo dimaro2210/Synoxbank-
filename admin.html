@@ -804,6 +804,68 @@
                     <span id="save-btn-text">Save Changes</span>
                 </button>
             </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ADD TRANSACTION MODAL                           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="tx-modal">
+        <div class="modal-card">
+            <div class="modal-header-row">
+                <h3 class="modal-title"><i class="fas fa-plus-circle mr-2" style="color:var(--success);"></i>Add Transaction Entry</h3>
+                <button class="modal-close" onclick="closeTxModal()">&times;</button>
+            </div>
+
+            <!-- User Info Preview -->
+            <div class="modal-user-info">
+                <div class="user-avatar" id="tx-modal-avatar"></div>
+                <div>
+                    <div class="user-name" id="tx-modal-name"></div>
+                    <div class="user-email" id="tx-modal-email-display"></div>
+                </div>
+            </div>
+
+            <div class="modal-error" id="tx-modal-error"></div>
+            <div class="modal-success" id="tx-modal-success"></div>
+
+            <!-- Transaction Inputs -->
+            <div class="modal-form-group">
+                <label><i class="fas fa-exchange-alt mr-1"></i> Transaction Type</label>
+                <select class="modal-input" id="tx-type">
+                    <option value="credit">Credit / Deposit (Money In)</option>
+                    <option value="debit">Debit / Withdrawal (Money Out)</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label><i class="fas fa-dollar-sign mr-1"></i> Amount (USD)</label>
+                <div class="input-prefix-wrap">
+                    <span class="input-prefix">$</span>
+                    <input type="number" class="modal-input has-prefix" id="tx-amount" min="0.01" step="0.01" placeholder="1000.00">
+                </div>
+            </div>
+
+            <div class="modal-form-group">
+                <label><i class="fas fa-file-signature mr-1"></i> Description / Memo</label>
+                <input type="text" class="modal-input" id="tx-desc" placeholder="e.g. Wire Transfer - Investment Payout" maxlength="150">
+            </div>
+
+            <div class="modal-form-group">
+                <label><i class="fas fa-calendar-alt mr-1"></i> Custom Date & Time (optional)</label>
+                <input type="datetime-local" class="modal-input" id="tx-date">
+            </div>
+
+            <div class="modal-form-group" style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="tx-update-balance" checked style="accent-color: var(--navy); width: 16px; height: 16px;">
+                <label for="tx-update-balance" style="margin: 0; font-size: 0.82rem; text-transform: none; font-weight: 600; cursor: pointer;">Update user's live balance ($) automatically</label>
+            </div>
+
+            <div class="modal-footer-row">
+                <button class="btn-cancel" onclick="closeTxModal()">Cancel</button>
+                <button class="btn-save" id="tx-save-btn" onclick="saveTransaction()" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+                    <span id="tx-save-btn-text">Add Transaction</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -925,9 +987,14 @@
                         <td class="btc-cell"><i class="fab fa-bitcoin mr-1"></i>${btc.toFixed(8)}</td>
                         <td style="color:var(--text-muted);font-size:0.82rem;">${registeredDate}</td>
                         <td>
-                            <button class="btn-edit" onclick="openEditModal('${user.id}')">
-                                <i class="fas fa-edit mr-1"></i> Edit Balance
-                            </button>
+                            <div style="display:flex;gap:6px;flex-wrap:nowrap;">
+                                <button class="btn-edit" onclick="openEditModal('${user.id}')">
+                                    <i class="fas fa-edit mr-1"></i> Balance
+                                </button>
+                                <button class="btn-edit" onclick="openTxModal('${user.id}')" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">
+                                    <i class="fas fa-plus-circle mr-1"></i> Add Tx
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -981,6 +1048,103 @@
         document.getElementById('edit-modal').addEventListener('click', function (e) {
             if (e.target === this) closeModal();
         });
+
+        // ─── Add Transaction Modal Handlers ───────────────────────────────────
+        let txSelectedUserId = null;
+
+        function openTxModal(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+
+            txSelectedUserId = userId;
+
+            const initials = user.full_name
+                ? user.full_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
+                : '??';
+
+            document.getElementById('tx-modal-avatar').textContent = initials;
+            document.getElementById('tx-modal-name').textContent = user.full_name || 'Unknown';
+            document.getElementById('tx-modal-email-display').textContent = user.email;
+            document.getElementById('tx-type').value = 'credit';
+            document.getElementById('tx-amount').value = '';
+            document.getElementById('tx-desc').value = '';
+            document.getElementById('tx-date').value = '';
+            document.getElementById('tx-update-balance').checked = true;
+            document.getElementById('tx-modal-error').classList.remove('show');
+            document.getElementById('tx-modal-success').classList.remove('show');
+
+            document.getElementById('tx-save-btn-text').textContent = 'Add Transaction';
+            document.getElementById('tx-save-btn').disabled = false;
+
+            document.getElementById('tx-modal').classList.add('open');
+        }
+
+        function closeTxModal() {
+            document.getElementById('tx-modal').classList.remove('open');
+            txSelectedUserId = null;
+        }
+
+        document.getElementById('tx-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeTxModal();
+        });
+
+        async function saveTransaction() {
+            if (!txSelectedUserId) return;
+
+            const type = document.getElementById('tx-type').value;
+            const amountInput = document.getElementById('tx-amount');
+            const descInput = document.getElementById('tx-desc');
+            const dateInput = document.getElementById('tx-date');
+            const updateBalance = document.getElementById('tx-update-balance').checked;
+
+            const errEl = document.getElementById('tx-modal-error');
+            const successEl = document.getElementById('tx-modal-success');
+            const saveBtn = document.getElementById('tx-save-btn');
+            const saveBtnText = document.getElementById('tx-save-btn-text');
+
+            const amount = parseFloat(amountInput.value);
+            const desc = descInput.value.trim() || (type === 'credit' ? 'Wire Transfer Deposit' : 'Interbank Transfer');
+            const customDate = dateInput.value ? new Date(dateInput.value).toISOString() : null;
+
+            errEl.classList.remove('show');
+            successEl.classList.remove('show');
+
+            if (isNaN(amount) || amount <= 0) {
+                errEl.textContent = 'Please enter a valid transaction amount greater than 0.';
+                errEl.classList.add('show');
+                return;
+            }
+
+            saveBtnText.textContent = 'Processing...';
+            saveBtn.disabled = true;
+
+            const result = await SynoxDB.addAdminTransaction(txSelectedUserId, {
+                type,
+                amount,
+                description: desc,
+                transactionDate: customDate,
+                updateBalance
+            });
+
+            saveBtnText.textContent = 'Add Transaction';
+            saveBtn.disabled = false;
+
+            if (!result.success) {
+                errEl.textContent = result.error || 'Failed to add transaction.';
+                errEl.classList.add('show');
+                return;
+            }
+
+            // Reload users to update statistics and tables
+            await loadUsers();
+
+            successEl.textContent = 'Transaction entry added successfully! Reflected on user dashboard.';
+            successEl.classList.add('show');
+
+            showToast('Transaction added successfully!', 'success');
+
+            setTimeout(() => closeTxModal(), 1500);
+        }
 
         // ─── Save Balance ─────────────────────────────────────────────────────
         async function saveBalance() {
