@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Create Account - Synox Banking</title>
+    <link rel="shortcut icon" href="images/LOGO-removebg-preview.png" type="image/png">
+    <link rel="icon" href="images/LOGO-removebg-preview.png" type="image/png">
+    <meta name="description" content="Open a premium Synox Banking account today. Secure, reliable, and built for excellence.">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-gold: #C5A572;
+            --brand-gold-dark: #a3823d;
+            --brand-navy: #002D72;
+            --brand-navy-light: #001a45;
+            --text-light: #e6f1ff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--brand-navy);
+        }
+
+        .split-screen {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* --- Left Side --- */
+        .left-pane {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.92), rgba(17, 34, 64, 0.85)),
+                url('images/login_bg_2.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .left-pane::after {
+            content: '';
+            position: absolute;
+            left: 4rem;
+            bottom: 4rem;
+            width: 100px;
+            height: 4px;
+            background: var(--brand-gold);
+        }
+
+        .brand-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--brand-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 0.3s;
+        }
+
+        .brand-subtext {
+            font-size: 1.05rem;
+            opacity: 0;
+            max-width: 80%;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+            animation: fadeIn 1s ease-out forwards 0.6s;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 0.9s;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .feature-list li i {
+            color: var(--brand-gold);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* --- Right Side --- */
+        .right-pane {
+            flex: 0 0 520px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 3rem;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .signup-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 1rem 0;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 1.75rem;
+            animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logo-area img {
+            height: 55px;
+            width: auto;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--brand-navy);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0;
+        }
+
+        /* Floating label inputs */
+        .form-floating {
+            position: relative;
+            margin-bottom: 1.4rem;
+        }
+
+        .form-control {
+            border: none;
+            border-bottom: 2px solid #e1e4e8;
+            border-radius: 0;
+            padding: 10px 5px;
+            font-size: 0.95rem;
+            background: transparent;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: none;
+            border-bottom-color: var(--brand-gold);
+        }
+
+        .floating-label {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            color: #999;
+            transition: 0.2s ease all;
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus~.floating-label,
+        .form-control:not(:placeholder-shown)~.floating-label {
+            top: -14px;
+            font-size: 0.75rem;
+            color: var(--brand-gold-dark);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 8px;
+            top: 12px;
+            color: #ccc;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .input-icon:hover {
+            color: var(--brand-gold);
+        }
+
+        .btn-premium {
+            background: var(--brand-navy);
+            color: white;
+            padding: 0.9rem;
+            width: 100%;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-radius: 4px;
+        }
+
+        .btn-premium:hover {
+            background: var(--brand-gold);
+            color: var(--brand-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-premium:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .btn-premium:hover .loading-spinner {
+            border-top-color: var(--brand-navy);
+            border-color: rgba(0, 45, 114, 0.3);
+        }
+
+        .error-message {
+            display: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            background: rgba(220, 53, 69, 0.08);
+            border-left: 3px solid #dc3545;
+            color: #c0392b;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            display: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            background: rgba(40, 167, 69, 0.08);
+            border-left: 3px solid #28a745;
+            color: #155724;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e8e8;
+        }
+
+        .divider span {
+            font-size: 0.75rem;
+            color: #bbb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .signin-link {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .signin-link a {
+            color: var(--brand-navy);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .signin-link a:hover {
+            color: var(--brand-gold-dark);
+        }
+
+        /* Password strength */
+        .strength-bar-wrap {
+            height: 4px;
+            background: #eee;
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.4s ease, background 0.4s ease;
+        }
+
+        .strength-label {
+            font-size: 0.72rem;
+            margin-top: 4px;
+            color: #999;
+        }
+
+        /* Terms */
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .terms-check input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--brand-navy);
+            flex-shrink: 0;
+        }
+
+        .terms-check label {
+            font-size: 0.82rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .terms-check a {
+            color: var(--brand-gold-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .left-pane { display: none; }
+            .right-pane { flex: none; width: 100%; min-height: 100vh; padding: 2.5rem 1.5rem; }
+            .signup-box { max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="split-screen">
+        <!-- Left Side Visual -->
+        <div class="left-pane">
+            <h1 class="brand-headline">Join Synox<br>Banking Today</h1>
+            <p class="brand-subtext">
+                Open your account in minutes and experience premium banking built for excellence, security, and financial growth.
+            </p>
+            <ul class="feature-list">
+                <li><i class="fas fa-shield-alt"></i> 256-bit end-to-end encryption</li>
+                <li><i class="fas fa-bolt"></i> Instant account activation</li>
+                <li><i class="fas fa-globe"></i> International wire transfers</li>
+                <li><i class="fas fa-bitcoin"></i> Integrated crypto investment portfolio</li>
+                <li><i class="fas fa-headset"></i> 24/7 premium support</li>
+            </ul>
+        </div>
+
+        <!-- Right Side Form -->
+        <div class="right-pane">
+            <div class="signup-box">
+                <div class="logo-area">
+                    <img src="images/LOGO-removebg-preview.png" alt="Synox Banking Logo">
+                    <h1 class="page-title">Create Account</h1>
+                    <p class="page-subtitle text-uppercase" style="letter-spacing: 1px;">Secure Access · Premium Banking</p>
+                </div>
+
+                <!-- Error / Success Messages -->
+                <div id="signup-error" class="error-message"></div>
+                <div id="signup-success" class="success-message"></div>
+
+                <!-- Registration Form -->
+                <form id="signupForm" autocomplete="off">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="fullNameInput" placeholder=" " required>
+                        <label class="floating-label" for="fullNameInput">Full Name</label>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+
+                    <div class="form-floating">
+                        <input type="email" class="form-control" id="emailInput" placeholder=" " required>
+                        <label class="floating-label" for="emailInput">Email Address</label>
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="passwordInput" placeholder=" " required
+                            oninput="checkPasswordStrength(this.value)">
+                        <label class="floating-label" for="passwordInput">Password</label>
+                        <i class="fas fa-eye input-icon" id="toggle-pass" onclick="togglePass('passwordInput', 'toggle-pass')"></i>
+                        <div class="strength-bar-wrap mt-1">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <div class="strength-label" id="strength-label"></div>
+                    </div>
+
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="confirmInput" placeholder=" " required>
+                        <label class="floating-label" for="confirmInput">Confirm Password</label>
+                        <i class="fas fa-eye input-icon" id="toggle-confirm" onclick="togglePass('confirmInput', 'toggle-confirm')"></i>
+                    </div>
+
+                    <div class="terms-check">
+                        <input type="checkbox" id="termsCheck" required>
+                        <label for="termsCheck">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Synox Banking.</label>
+                    </div>
+
+                    <button type="submit" class="btn-premium" id="signup-btn">
+                        <span>Create My Account</span>
+                        <div class="loading-spinner" id="signup-spinner"></div>
+                    </button>
+                </form>
+
+                <div class="divider"><span>Already a member?</span></div>
+
+                <div class="signin-link">
+                    <a href="login.html"><i class="fas fa-sign-in-alt mr-1"></i> Sign In to Your Account</a>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="small text-muted mb-0"><i class="fas fa-lock mr-1"></i> 256-bit End-to-End Encryption</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <script>
+        // ─── Password Visibility Toggle ───────────────────────────────────────
+        function togglePass(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // ─── Password Strength Checker ────────────────────────────────────────
+        function checkPasswordStrength(value) {
+            const bar = document.getElementById('strength-bar');
+            const label = document.getElementById('strength-label');
+            let score = 0;
+            if (value.length >= 8) score++;
+            if (/[A-Z]/.test(value)) score++;
+            if (/[0-9]/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+
+            const levels = [
+                { width: '0%', color: '#eee', text: '' },
+                { width: '25%', color: '#e74c3c', text: 'Weak' },
+                { width: '50%', color: '#f39c12', text: 'Fair' },
+                { width: '75%', color: '#3498db', text: 'Good' },
+                { width: '100%', color: '#27ae60', text: 'Strong' }
+            ];
+            bar.style.width = levels[score].width;
+            bar.style.background = levels[score].color;
+            label.textContent = levels[score].text;
+            label.style.color = levels[score].color;
+        }
+
+        // ─── Sign-Up Form Handler ─────────────────────────────────────────────
+        document.getElementById('signupForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('signup-btn');
+            const span = btn.querySelector('span');
+            const spinner = document.getElementById('signup-spinner');
+            const errorDiv = document.getElementById('signup-error');
+            const successDiv = document.getElementById('signup-success');
+
+            const fullName = document.getElementById('fullNameInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const confirm = document.getElementById('confirmInput').value;
+
+            // Reset messages
+            errorDiv.classList.remove('show');
+            errorDiv.textContent = '';
+            successDiv.classList.remove('show');
+            successDiv.textContent = '';
+
+            // Validations
+            if (!fullName || fullName.split(' ').length < 2) {
+                errorDiv.textContent = 'Please enter your full name (first and last name).';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorDiv.textContent = 'Please enter a valid email address.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            if (password.length < 8) {
+                errorDiv.textContent = 'Password must be at least 8 characters long.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            if (password !== confirm) {
+                errorDiv.textContent = 'Passwords do not match. Please try again.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            if (!document.getElementById('termsCheck').checked) {
+                errorDiv.textContent = 'You must agree to the Terms of Service to continue.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            // Show loading state
+            span.textContent = 'Creating Account...';
+            spinner.style.display = 'block';
+            btn.disabled = true;
+
+            try {
+                const result = await SynoxDB.registerUser(fullName, email, password);
+
+                if (!result.success) {
+                    errorDiv.textContent = result.error || 'Registration failed. Please try again.';
+                    errorDiv.classList.add('show');
+                    span.textContent = 'Create My Account';
+                    spinner.style.display = 'none';
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Success — redirect to login with a query param to show success message
+                span.textContent = 'Account Created!';
+                successDiv.textContent = 'Account created successfully! Redirecting you to login...';
+                successDiv.classList.add('show');
+
+                setTimeout(() => {
+                    window.location.href = 'login.html?registered=1';
+                }, 1500);
+
+            } catch (err) {
+                console.error('Registration error:', err);
+                errorDiv.textContent = 'An unexpected error occurred. Please try again.';
+                errorDiv.classList.add('show');
+                span.textContent = 'Create My Account';
+                spinner.style.display = 'none';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Secure Login - Premium Banking</title>
+    <link rel="shortcut icon" href="images/LOGO-removebg-preview.png" type="image/png">
+    <link rel="icon" href="images/LOGO-removebg-preview.png" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Branding Colors */
+            --brand-gold: #C5A572;
+            --brand-gold-dark: #a3823d;
+            --brand-navy: #002D72;
+            --brand-navy-light: #001a45;
+            --text-light: #e6f1ff;
+        }
+
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--brand-navy);
+            overflow: hidden;
+        }
+
+        .split-screen {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* --- Left Side: Visuals --- */
+        .left-pane {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.9), rgba(17, 34, 64, 0.8)),
+                url('images/login_bg_2.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        /* Gold Line accents */
+        .left-pane::after {
+            content: '';
+            position: absolute;
+            left: 4rem;
+            bottom: 4rem;
+            width: 100px;
+            height: 4px;
+            background: var(--brand-gold);
+        }
+
+        .brand-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--brand-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 0.3s;
+        }
+
+        .brand-subtext {
+            font-size: 1.1rem;
+            opacity: 0;
+            max-width: 80%;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out forwards 0.6s;
+        }
+
+        /* --- Right Side: Form --- */
+        .right-pane {
+            flex: 0 0 500px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logo-area img {
+            height: 90px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .form-floating {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            border: none;
+            border-bottom: 2px solid #e1e4e8;
+            border-radius: 0;
+            padding: 10px 5px;
+            font-size: 1rem;
+            background: transparent;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-bottom-color: var(--brand-gold);
+        }
+
+        .floating-label {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            color: #999;
+            transition: 0.2s ease all;
+            pointer-events: none;
+        }
+
+        .form-control:focus~.floating-label,
+        .form-control:not(:placeholder-shown)~.floating-label {
+            top: -14px;
+            font-size: 0.8rem;
+            color: var(--brand-gold-dark);
+            font-weight: 600;
+        }
+
+        .btn-premium {
+            background: var(--brand-navy);
+            color: white;
+            padding: 1rem;
+            width: 100%;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-premium:hover {
+            background: var(--brand-gold);
+            color: var(--brand-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-premium:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 991px) {
+            .split-screen {
+                flex-direction: column;
+                position: relative;
+            }
+
+            .left-pane {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+            }
+
+            .right-pane {
+                flex: 1;
+                width: 100%;
+                background: rgba(10, 25, 47, 0.85);
+                z-index: 1;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .login-box {
+                background: white;
+                padding: 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+                width: 100%;
+                max-width: 420px;
+            }
+
+            .logo-area img {
+                height: 70px;
+            }
+
+            .btn-premium {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="split-screen">
+        <!-- Visual Side -->
+        <div class="left-pane">
+            <h1 class="brand-headline">Legacy.<br>Security.<br>Trust.</h1>
+            <p class="brand-subtext">Experience the new standard in international private banking. Secure, discreet, and
+                tailored to your global lifestyle.</p>
+        </div>
+
+        <!-- Login Form Side -->
+        <div class="right-pane">
+            <div class="login-box">
+                <div class="logo-area">
+                    <img src="images/LOGO-removebg-preview.png" alt="Bank Logo"
+                        style="height: 50px; margin-bottom: 20px;">
+                    <div id="profile-welcome-section" style="display: none;">
+                        <div class="mb-3">
+                            <img src="NEW PROFILE.jpeg" class="rounded-circle shadow" id="welcome-profile-img"
+                                style="width: 100px; height: 100px; object-fit: cover; border: 3px solid var(--brand-gold);">
+                        </div>
+                        <h5 class="font-weight-bold mb-1" style="color: var(--brand-navy);" id="welcome-name">Welcome
+                            Back</h5>
+                    </div>
+                    <p class="text-muted small text-uppercase" style="letter-spacing: 1px;">Secure Access</p>
+                </div>
+
+                <div id="login-form-container">
+                    <form id="loginForm">
+                        <div class="form-group form-floating">
+                            <input type="text" class="form-control" id="userInput" placeholder=" " required>
+                            <label class="floating-label" for="userInput">Client ID / Email</label>
+                        </div>
+
+                        <div class="form-group form-floating">
+                            <input type="password" class="form-control" id="passInput" placeholder=" " required>
+                            <label class="floating-label" for="passInput">Password</label>
+                        </div>
+
+                        <div id="registered-success" class="alert" style="display:none; background:rgba(40,167,69,0.09); border-left:3px solid #28a745; color:#155724; font-size:0.85rem; padding:0.75rem 1rem; margin-bottom:1rem; border-radius:4px;"><i class="fas fa-check-circle mr-2"></i>Account created! Please sign in below.</div>
+                        <div id="login-error" class="error-message"></div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <a href="#" class="small text-dark font-weight-bold"
+                                style="color: var(--brand-gold-dark) !important;">Forgot credentials?</a>
+                        </div>
+
+                        <button type="submit" class="btn-premium" id="login-btn">
+                            <span>Secure Sign In</span>
+                            <div class="loading-spinner"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="otp-form-container" style="display: none;">
+                    <form id="otpForm">
+                        <div class="alert alert-info small"
+                            style="background-color: rgba(0, 45, 114, 0.1); border: 1px solid rgba(0, 45, 114, 0.2); color: #002D72;">
+                            <i class="fas fa-envelope mr-2"></i>A One-Time Password (OTP) has been sent to:<br>
+                            <strong id="otp-email-display">your email</strong>
+                        </div>
+                        <div class="form-group form-floating mt-4">
+                            <input type="text" class="form-control text-center" id="otpInput" placeholder=" "
+                                maxlength="6" style="letter-spacing: 5px; font-weight: 700; font-size: 1.2rem;"
+                                required>
+                            <label class="floating-label" for="otpInput"
+                                style="left: 50%; transform: translateX(-50%);">Enter 6-Digit Code</label>
+                        </div>
+
+                        <div id="otp-error" class="error-message"></div>
+
+                        <button type="submit" class="btn-premium mt-4" id="otp-btn">
+                            <span>Verify Identity</span>
+                            <div class="loading-spinner"></div>
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <a href="#" class="small text-primary" onclick="resendOTP(); return false;"
+                                style="color: var(--brand-gold-dark) !important; font-weight: 600;">Resend OTP</a>
+                            <span class="mx-2 text-muted">|</span>
+                            <a href="#" class="small text-muted" onclick="location.reload()">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="text-center mt-3">
+                    <p class="small mb-0" style="color:#666;">Don't have an account? <a href="signup.html" style="color:var(--brand-gold-dark);font-weight:600;text-decoration:none;">Create Account</a></p>
+                </div>
+                <div class="text-center mt-3">
+                    <p class="small text-muted mb-0"><i class="fas fa-lock mr-1"></i> 256-bit End-to-End Encryption</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Supabase Config -->
+    <script src="js/supabase-config.js"></script>
+
+    <script>
+        // Store authenticated user data
+        let currentUser = null;
+        let currentEmail = null;
+
+        // Login Form Handler
+        $('#loginForm').submit(async function (e) {
+            e.preventDefault();
+
+            const btn = $('#login-btn');
+            const span = btn.find('span');
+            const spinner = btn.find('.loading-spinner');
+            const errorDiv = $('#login-error');
+
+            const email = $('#userInput').val().trim();
+            const password = $('#passInput').val().trim();
+
+            // Clear previous errors
+            errorDiv.removeClass('show').text('');
+
+            // Validate inputs
+            if (!email || !password) {
+                errorDiv.addClass('show').text('Please enter both email and password.');
+                return;
+            }
+
+            // Show loading state
+            span.text('Authenticating...');
+            spinner.show();
+            btn.prop('disabled', true);
+
+            try {
+                // Step 1: Authenticate with our users table
+                const result = await SynoxDB.authenticateUser(email, password);
+
+                if (!result.success) {
+                    errorDiv.addClass('show').text(result.error || 'Invalid credentials. Please check your email and password.');
+                    span.text('Secure Sign In');
+                    spinner.hide();
+                    btn.prop('disabled', false);
+                    return;
+                }
+
+                // Store user data
+                currentUser = result.user;
+                currentEmail = email.toLowerCase();
+
+                // Store user ID in sessionStorage for dashboard
+                sessionStorage.setItem('synox_user_id', currentUser.id);
+                sessionStorage.setItem('synox_user_email', currentEmail);
+
+                // Step 2: Send OTP email using Supabase Auth
+                span.text('Sending OTP...');
+                const otpResult = await SynoxDB.sendOTPEmail(currentEmail);
+
+                if (!otpResult.success) {
+                    // Check for rate limit error
+                    const errorMsg = (otpResult.error || '').toLowerCase();
+                    if (errorMsg.includes('rate') || errorMsg.includes('limit') || errorMsg.includes('exceeded') || errorMsg.includes('too many')) {
+                        errorDiv.addClass('show').text('Too many login attempts. Please try again in 60 minutes.');
+                    } else {
+                        errorDiv.addClass('show').text(otpResult.error || 'Failed to send OTP. Please try again.');
+                    }
+                    span.text('Secure Sign In');
+                    spinner.hide();
+                    btn.prop('disabled', false);
+                    return;
+                }
+
+                // Update welcome section with user info
+                $('#welcome-name').text('Welcome Back, ' + currentUser.full_name.split(' ')[0]);
+                if (currentUser.profile_picture) {
+                    $('#welcome-profile-img').attr('src', currentUser.profile_picture);
+                }
+
+                // Update OTP message to show email
+                $('#otp-email-display').text(currentEmail);
+
+                // Hide login form, show OTP form
+                $('#login-form-container').fadeOut(300, function () {
+                    $('.logo-area img').fadeOut(300);
+                    $('#profile-welcome-section').fadeIn(300);
+                    $('#otp-form-container').fadeIn(300);
+                    $('#otpInput').focus();
+                });
+
+            } catch (err) {
+                console.error('Login error:', err);
+                errorDiv.addClass('show').text('An error occurred. Please try again.');
+                span.text('Secure Sign In');
+                spinner.hide();
+                btn.prop('disabled', false);
+            }
+        });
+
+        // OTP Form Handler
+        $('#otpForm').submit(async function (e) {
+            e.preventDefault();
+
+            const btn = $('#otp-btn');
+            const span = btn.find('span');
+            const spinner = btn.find('.loading-spinner');
+            const errorDiv = $('#otp-error');
+
+            const otp = $('#otpInput').val().trim();
+
+            // Clear previous errors
+            errorDiv.removeClass('show').text('');
+
+            // Validate OTP
+            if (otp.length < 6) {
+                errorDiv.addClass('show').text('Please enter the 6-digit OTP code.');
+                return;
+            }
+
+            if (!currentEmail) {
+                errorDiv.addClass('show').text('Session expired. Please login again.');
+                setTimeout(() => location.reload(), 2000);
+                return;
+            }
+
+            // Show loading state
+            span.text('Verifying...');
+            spinner.show();
+            btn.prop('disabled', true);
+
+            try {
+                // Verify OTP with Supabase Auth
+                const result = await SynoxDB.verifyOTPCode(currentEmail, otp);
+
+                if (!result.success) {
+                    errorDiv.addClass('show').text(result.error || 'Invalid or expired OTP code.');
+                    span.text('Verify Identity');
+                    spinner.hide();
+                    btn.prop('disabled', false);
+                    $('#otpInput').val('');
+                    return;
+                }
+
+                // OTP verified successfully - redirect to dashboard
+                span.text('Verified!');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 500);
+
+            } catch (err) {
+                console.error('OTP verification error:', err);
+                errorDiv.addClass('show').text('An error occurred. Please try again.');
+                span.text('Verify Identity');
+                spinner.hide();
+                btn.prop('disabled', false);
+            }
+        });
+
+        // Resend OTP
+        window.resendOTP = async function () {
+            const errorDiv = $('#otp-error');
+            errorDiv.removeClass('show').text('');
+
+            if (!currentEmail) {
+                errorDiv.addClass('show').text('Session expired. Please login again.');
+                return;
+            }
+
+            const result = await SynoxDB.sendOTPEmail(currentEmail);
+            if (result.success) {
+                errorDiv.removeClass('error-message').addClass('success-message show').text('OTP sent! Check your email.');
+                setTimeout(() => {
+                    errorDiv.removeClass('success-message show').addClass('error-message').text('');
+                }, 3000);
+            } else {
+                errorDiv.addClass('show').text(result.error || 'Failed to resend OTP.');
+            }
+        };
+
+        // Check if already logged in + show registered success
+        $(document).ready(function () {
+            const userId = sessionStorage.getItem('synox_user_id');
+            if (userId) {
+                console.log('Existing session found:', userId);
+            }
+            // Show success banner if redirected from signup
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('registered') === '1') {
+                $('#registered-success').show();
+            }
+        });
+    </script>
+</body>
+
+</html>

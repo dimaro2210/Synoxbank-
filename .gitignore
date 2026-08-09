@@ -1,0 +1,19 @@
+# Dependency directories
+node_modules/
+
+# Build artifacts / large bundled files
+BankingSite_SingleFile.html
+BankingSite_Complete.zip
+SynoxBanking_Combined.html
+Dashboard_SingleFile.html
+
+# Temp / scratch files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Gemini agent files
+.gemini/

@@ -1,0 +1,95 @@
+<!--
+=====================================================
+SYNOX BANKING - OTP EMAIL TEMPLATE
+=====================================================
+
+STEP-BY-STEP SETUP INSTRUCTIONS:
+
+1. Go to Supabase Dashboard: https://supabase.com/dashboard
+2. Select your project
+3. Go to: Authentication > Email Templates
+4. Select: "Magic Link" template
+5. REPLACE the entire "Body" content with the HTML below
+6. Click "Save"
+
+IMPORTANT: 
+- The {{ .Token }} variable displays the 6-digit OTP code
+- Do NOT use {{ .ConfirmationURL }} - that sends a link, not a code
+- Make sure "Enable email OTP" is ON in Auth Settings
+
+=====================================================
+COPY EVERYTHING BELOW THIS LINE INTO SUPABASE:
+=====================================================
+-->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="margin:0;padding:0;font-family:Arial,sans-serif;background:#f4f6f9;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="background:#f4f6f9;padding:30px 15px;">
+        <tr>
+            <td align="center">
+                <table width="520" cellspacing="0" cellpadding="0"
+                    style="background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,0.08);">
+                    <tr>
+                        <td
+                            style="background:linear-gradient(135deg,#002D72 0%,#001845 100%);padding:30px;border-radius:12px 12px 0 0;text-align:center;">
+                            <h1 style="color:#fff;margin:0;font-size:20px;font-weight:600;">Synox Banking</h1>
+                            <p style="color:#C5A572;margin:8px 0 0;font-size:13px;">Secure Verification</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:35px 30px;">
+                            <p style="color:#333;font-size:15px;margin:0 0 20px;">Hello,</p>
+                            <p style="color:#666;font-size:14px;margin:0 0 25px;line-height:1.5;">Use this code to
+                                verify your Synox Banking request:</p>
+                            <table width="100%" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="center">
+                                        <div
+                                            style="background:linear-gradient(135deg,rgba(0,45,114,0.06) 0%,rgba(197,165,114,0.06) 100%);border:2px solid rgba(0,45,114,0.15);border-radius:10px;padding:25px;display:inline-block;">
+                                            <p
+                                                style="color:#002D72;font-size:12px;font-weight:600;letter-spacing:1.5px;margin:0 0 8px;text-transform:uppercase;">
+                                                Your Code</p>
+                                            <p
+                                                style="color:#002D72;font-size:36px;font-weight:700;letter-spacing:10px;margin:0;font-family:monospace;">
+                                                {{ .Token }}</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="color:#888;font-size:13px;margin:25px 0 0;text-align:center;">Expires in
+                                <strong>60 minutes</strong></p>
+                            <hr style="border:none;border-top:1px solid #eee;margin:25px 0;">
+                            <table width="100%" cellspacing="0" cellpadding="0"
+                                style="background:#fff9e6;border-radius:6px;border-left:3px solid #C5A572;">
+                                <tr>
+                                    <td style="padding:15px;">
+                                        <p style="color:#856404;font-size:13px;margin:0;">🔒 <strong>Security:</strong>
+                                            Never share this code. Synox will never ask for it.</p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="color:#999;font-size:13px;margin:20px 0 0;">Did not request this? Please ignore or
+                                contact support.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f8f9fa;padding:20px 30px;border-radius:0 0 12px 12px;text-align:center;">
+                            <p style="color:#888;font-size:11px;margin:0;">© 2026 Synox International Banking</p>
+                            <p style="color:#aaa;font-size:10px;margin:5px 0 0;">256-bit SSL Encrypted</p>
+                        </td>
+                    </tr>
+                </table>
+                <p style="color:#999;font-size:10px;margin:20px 0 0;text-align:center;">Automated message - Do not reply
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

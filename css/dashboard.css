@@ -1,0 +1,112 @@
+ :root {
+     --primary-color: #4361ee;
+     --primary-dark: #3a56d4;
+     --secondary-color: #f72585;
+     --light-color: #f8f9fa;
+     --dark-color: #212529;
+     --success-color: #06d6a0;
+     --danger-color: #ef476f;
+     --gray-color: #adb5bd;
+     --border-radius: 12px;
+ }
+
+ body {
+     overflow-x: hidden;
+     font-family: 'Montserrat', sans-serif;
+     background-color: #f4f6f9;
+ }
+
+ #sidebar-wrapper {
+     min-height: 100vh;
+     margin-left: -15rem;
+     -webkit-transition: margin .25s ease-out;
+     -moz-transition: margin .25s ease-out;
+     -o-transition: margin .25s ease-out;
+     transition: margin .25s ease-out;
+     width: 15rem;
+ }
+
+ #sidebar-wrapper .sidebar-heading {
+     padding: 0.875rem 1.25rem;
+     font-size: 1.2rem;
+     font-weight: 700;
+     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+     height: 70px;
+     display: flex;
+     align-items: center;
+ }
+
+ #sidebar-wrapper .list-group {
+     width: 15rem;
+ }
+
+ #page-content-wrapper {
+     min-width: 100vw;
+ }
+
+ #wrapper.toggled #sidebar-wrapper {
+     margin-left: 0;
+ }
+
+ @media (min-width: 768px) {
+     #sidebar-wrapper {
+         margin-left: 0;
+     }
+
+     #page-content-wrapper {
+         min-width: 0;
+         width: 100%;
+     }
+
+     #wrapper.toggled #sidebar-wrapper {
+         margin-left: -15rem;
+     }
+ }
+
+ .bg-gradient-purple {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+ }
+
+ .account-card {
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
+ }
+
+ .account-card:hover {
+     transform: translateY(-5px);
+     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+ }
+
+ .bg-white-20 {
+     background-color: rgba(255, 255, 255, 0.2);
+ }
+
+ .list-group-item {
+     border: none;
+     padding: 1rem 1.25rem;
+     font-size: 0.95rem;
+     transition: all 0.2s;
+ }
+
+ .list-group-item:hover,
+ .list-group-item:focus {
+     background-color: rgba(255, 255, 255, 0.05) !important;
+     padding-left: 1.5rem;
+ }
+
+ .list-group-item.active {
+     background-color: var(--primary-color) !important;
+     border-color: var(--primary-color) !important;
+     font-weight: 600;
+ }
+
+ .navbar {
+     height: 70px;
+ }
+
+ .font-weight-600 {
+     font-weight: 600;
+ }
+
+ .ls-1 {
+     letter-spacing: 1px;
+ }

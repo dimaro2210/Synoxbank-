@@ -1,0 +1,475 @@
+<!-- COMPLETE TRANSFER SECTION WITH MULTI-STEP FLOWS -->
+<div id="transfers-section" class="content-section" style="display: none;">
+    <h2 class="font-weight-bold mb-4"><i class="fas fa-exchange-alt mr-2" style="color: #002D72;"></i>Money Transfer
+    </h2>
+
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="glass-card bg-white p-4">
+                <!-- Transfer Type Selection -->
+                <ul class="nav nav-pills mb-4 nav-fill bg-light rounded p-1" id="transfer-type-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link active rounded shadow-sm font-weight-bold py-2" id="internal-tab"
+                            data-toggle="pill" href="#internal-transfer">
+                            <i class="fas fa-building mr-2"></i>Internal Transfer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link rounded font-weight-bold py-2" id="international-tab" data-toggle="pill"
+                            href="#international-transfer">
+                            <i class="fas fa-globe mr-2"></i>International Transfer
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- INTERNAL TRANSFER FLOW -->
+                    <div class="tab-pane fade show active" id="internal-transfer">
+                        <!-- Step Indicator -->
+                        <div class="transfer-steps mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="step-item active" id="internal-step-indicator-1">
+                                    <div class="step-circle">1</div>
+                                    <small>Details</small>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="internal-step-indicator-2">
+                                    <div class="step-circle">2</div>
+                                    <small>Review</small>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="internal-step-indicator-3">
+                                    <div class="step-circle">3</div>
+                                    <small>Confirm</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Transfer Details -->
+                        <div id="internal-step-1" class="transfer-step">
+                            <h5 class="font-weight-bold mb-4">Transfer Details</h5>
+                            <form id="internal-form-step1">
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">From Account</label>
+                                    <select class="form-control custom-select h-auto py-3 bg-light border-0"
+                                        id="internal-from-account">
+                                        <option value="synox">Synox Account (**** 4892)</option>
+                                    </select>
+                                    <small class="text-muted mt-2 d-block">Available: <span
+                                            class="font-weight-bold text-dark"
+                                            id="internal-avail-bal">$0.00</span></small>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Recipient
+                                        Name</label>
+                                    <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                        id="internal-recipient-name" placeholder="Enter recipient's full name" required>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Recipient Account
+                                        Number</label>
+                                    <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                        id="internal-recipient-account" placeholder="Enter account number" required>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Recipient
+                                        Bank</label>
+                                    <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                        id="internal-recipient-bank" placeholder="e.g., Chase Bank" required>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Amount</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-0 font-weight-bold">$</span>
+                                        </div>
+                                        <input type="number" class="form-control h-auto py-3 bg-light border-0"
+                                            id="internal-amount" placeholder="0.00" min="1" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Description
+                                        (Optional)</label>
+                                    <textarea class="form-control bg-light border-0" id="internal-description" rows="2"
+                                        placeholder="What's this transfer for?"></textarea>
+                                </div>
+
+                                <button type="button"
+                                    class="btn btn-primary btn-block py-3 rounded-pill font-weight-bold shadow-lg"
+                                    onclick="proceedInternalStep2()" style="background: #002D72; border: none;">
+                                    Continue <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Step 2: Review Transfer -->
+                        <div id="internal-step-2" class="transfer-step" style="display: none;">
+                            <h5 class="font-weight-bold mb-4">Review Transfer</h5>
+                            <div class="transfer-summary-card bg-light rounded-lg p-4 mb-4">
+                                <div class="summary-row">
+                                    <span class="text-muted">From</span>
+                                    <span class="font-weight-bold">Synox Account (**** 4892)</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">To</span>
+                                    <span class="font-weight-bold" id="internal-summary-recipient">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Account Number</span>
+                                    <span class="font-weight-bold font-monospace" id="internal-summary-account">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Bank</span>
+                                    <span class="font-weight-bold" id="internal-summary-bank">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Description</span>
+                                    <span class="font-weight-bold" id="internal-summary-desc">-</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row">
+                                    <span class="text-muted h6 mb-0">Transfer Amount</span>
+                                    <span class="font-weight-bold h5 mb-0 text-primary"
+                                        id="internal-summary-amount">$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex" style="gap: 12px;">
+                                <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                                    onclick="backToInternalStep1()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button"
+                                    class="btn btn-primary flex-grow-1 py-3 rounded-pill font-weight-bold shadow-lg"
+                                    onclick="proceedInternalStep3()" style="background: #002D72; border: none;">
+                                    Confirm Transfer <i class="fas fa-check ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Success -->
+                        <div id="internal-step-3" class="transfer-step" style="display: none;">
+                            <div class="text-center py-5">
+                                <div class="success-icon mb-4">
+                                    <i class="fas fa-check-circle" style="font-size: 5rem; color: #28a745;"></i>
+                                </div>
+                                <h3 class="font-weight-bold mb-3">Transfer Successful!</h3>
+                                <p class="text-muted mb-4">Your transfer has been processed successfully.</p>
+                                <div class="bg-light rounded-lg p-4 mb-4 text-left">
+                                    <div class="summary-row">
+                                        <span class="text-muted">Amount Transferred</span>
+                                        <span class="font-weight-bold text-success"
+                                            id="internal-success-amount">$0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">To</span>
+                                        <span class="font-weight-bold" id="internal-success-recipient">-</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">Transaction ID</span>
+                                        <span class="font-weight-bold font-monospace"
+                                            id="internal-success-txid">-</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary rounded-pill px-5 py-2"
+                                    onclick="resetInternalTransfer()" style="background: #002D72; border: none;">
+                                    Make Another Transfer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INTERNATIONAL TRANSFER FLOW -->
+                    <div class="tab-pane fade" id="international-transfer">
+                        <!-- Step Indicator -->
+                        <div class="transfer-steps mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="step-item active" id="intl-step-indicator-1">
+                                    <div class="step-circle">1</div>
+                                    <small>Details</small>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="intl-step-indicator-2">
+                                    <div class="step-circle">2</div>
+                                    <small>Review</small>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="intl-step-indicator-3">
+                                    <div class="step-circle">3</div>
+                                    <small>Confirm</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Transfer Details -->
+                        <div id="intl-step-1" class="transfer-step">
+                            <h5 class="font-weight-bold mb-4">International Transfer Details</h5>
+                            <form id="intl-form-step1">
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">From Account</label>
+                                    <select class="form-control custom-select h-auto py-3 bg-light border-0"
+                                        id="intl-from-account">
+                                        <option value="synox">Synox Account (**** 4892)</option>
+                                    </select>
+                                    <small class="text-muted mt-2 d-block">Available: <span
+                                            class="font-weight-bold text-dark" id="intl-avail-bal">$0.00</span></small>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-4">
+                                        <label class="font-weight-bold small text-uppercase text-muted">Recipient
+                                            Name</label>
+                                        <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                            id="intl-recipient-name" placeholder="Full name" required>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-4">
+                                        <label class="font-weight-bold small text-uppercase text-muted">Recipient
+                                            Country</label>
+                                        <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                            id="intl-recipient-country" placeholder="e.g., United Kingdom" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-4">
+                                        <label class="font-weight-bold small text-uppercase text-muted">SWIFT/BIC
+                                            Code</label>
+                                        <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                            id="intl-swift" placeholder="e.g., BARCGB22" required>
+                                    </div>
+                                    <div class="col-md-6 form-group mb-4">
+                                        <label class="font-weight-bold small text-uppercase text-muted">IBAN</label>
+                                        <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                            id="intl-iban" placeholder="e.g., GB29 NWBK..." required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Bank Name</label>
+                                    <input type="text" class="form-control h-auto py-3 bg-light border-0"
+                                        id="intl-bank-name" placeholder="e.g., Barclays Bank" required>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Bank Address</label>
+                                    <textarea class="form-control bg-light border-0" id="intl-bank-address" rows="2"
+                                        placeholder="Full bank address" required></textarea>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Amount (USD)</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-0 font-weight-bold">$</span>
+                                        </div>
+                                        <input type="number" class="form-control h-auto py-3 bg-light border-0"
+                                            id="intl-amount" placeholder="0.00" min="100" step="0.01" required>
+                                    </div>
+                                    <small class="text-muted">International transfer fee: $25.00</small>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold small text-uppercase text-muted">Purpose of
+                                        Transfer</label>
+                                    <textarea class="form-control bg-light border-0" id="intl-purpose" rows="2"
+                                        placeholder="e.g., Payment for services" required></textarea>
+                                </div>
+
+                                <button type="button"
+                                    class="btn btn-primary btn-block py-3 rounded-pill font-weight-bold shadow-lg"
+                                    onclick="proceedIntlStep2()" style="background: #002D72; border: none;">
+                                    Continue <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Step 2: Review Transfer -->
+                        <div id="intl-step-2" class="transfer-step" style="display: none;">
+                            <h5 class="font-weight-bold mb-4">Review International Transfer</h5>
+                            <div class="transfer-summary-card bg-light rounded-lg p-4 mb-4">
+                                <div class="summary-row">
+                                    <span class="text-muted">From</span>
+                                    <span class="font-weight-bold">Synox Account (**** 4892)</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">To</span>
+                                    <span class="font-weight-bold" id="intl-summary-recipient">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Country</span>
+                                    <span class="font-weight-bold" id="intl-summary-country">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">SWIFT/BIC</span>
+                                    <span class="font-weight-bold font-monospace" id="intl-summary-swift">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">IBAN</span>
+                                    <span class="font-weight-bold font-monospace" id="intl-summary-iban">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Bank</span>
+                                    <span class="font-weight-bold" id="intl-summary-bank">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">Purpose</span>
+                                    <span class="font-weight-bold" id="intl-summary-purpose">-</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row">
+                                    <span class="text-muted">Transfer Amount</span>
+                                    <span class="font-weight-bold" id="intl-summary-amount">$0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="text-muted">International Fee</span>
+                                    <span class="font-weight-bold">$25.00</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row">
+                                    <span class="text-muted h6 mb-0">Total Debit</span>
+                                    <span class="font-weight-bold h5 mb-0 text-primary"
+                                        id="intl-summary-total">$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex" style="gap: 12px;">
+                                <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                                    onclick="backToIntlStep1()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button"
+                                    class="btn btn-primary flex-grow-1 py-3 rounded-pill font-weight-bold shadow-lg"
+                                    onclick="proceedIntlStep3()" style="background: #002D72; border: none;">
+                                    Confirm Transfer <i class="fas fa-check ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Success -->
+                        <div id="intl-step-3" class="transfer-step" style="display: none;">
+                            <div class="text-center py-5">
+                                <div class="success-icon mb-4">
+                                    <i class="fas fa-check-circle" style="font-size: 5rem; color: #28a745;"></i>
+                                </div>
+                                <h3 class="font-weight-bold mb-3">International Transfer Successful!</h3>
+                                <p class="text-muted mb-4">Your international transfer has been processed successfully.
+                                </p>
+                                <div class="bg-light rounded-lg p-4 mb-4 text-left">
+                                    <div class="summary-row">
+                                        <span class="text-muted">Amount Transferred</span>
+                                        <span class="font-weight-bold text-success"
+                                            id="intl-success-amount">$0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">Fee</span>
+                                        <span class="font-weight-bold">$25.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">Total Debit</span>
+                                        <span class="font-weight-bold text-danger" id="intl-success-total">$0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">To</span>
+                                        <span class="font-weight-bold" id="intl-success-recipient">-</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="text-muted">Transaction ID</span>
+                                        <span class="font-weight-bold font-monospace" id="intl-success-txid">-</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary rounded-pill px-5 py-2"
+                                    onclick="resetIntlTransfer()" style="background: #002D72; border: none;">
+                                    Make Another Transfer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Transfer Styles -->
+<style>
+    .transfer-steps {
+        padding: 1rem 0;
+    }
+
+    .step-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        flex: 1;
+    }
+
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s;
+    }
+
+    .step-item.active .step-circle {
+        background: #002D72;
+        color: white;
+    }
+
+    .step-item.completed .step-circle {
+        background: #28a745;
+        color: white;
+    }
+
+    .step-item small {
+        font-size: 0.75rem;
+        color: #6c757d;
+        font-weight: 600;
+    }
+
+    .step-line {
+        height: 2px;
+        background: #e9ecef;
+        flex: 1;
+        margin: 0 1rem;
+        margin-top: -20px;
+    }
+
+    .transfer-summary-card .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+    }
+
+    .transfer-summary-card .summary-row:not(:last-child) {
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    @media (max-width: 576px) {
+        .step-circle {
+            width: 35px;
+            height: 35px;
+            font-size: 0.9rem;
+        }
+
+        .step-item small {
+            font-size: 0.65rem;
+        }
+
+        .step-line {
+            margin: 0 0.5rem;
+        }
+    }
+</style>
